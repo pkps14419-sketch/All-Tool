@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL TOOL</title>
+    
+    <!-- Google Fonts for Professional Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Global Styles & Variables --- */
+        :root {
+            --primary-color: #007bff;
+            --primary-hover: #0056b3;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+            --text-muted: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* --- Animated RGB Background --- */
+        .rgb-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06eeb0, #ffbe0b, #fb5607);
+            background-size: 600% 600%;
+            animation: rgbGradient 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes rgbGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Glassmorphism Container --- */
+        .glass-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            padding: 30px 40px;
+            width: 90%;
+            max-width: 420px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        /* --- Splash Screen Styles --- */
+        #splashScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+        }
+        #splashScreen img {
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.5);
+        }
+        #splashScreen h1 {
+            margin-top: 20px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+        }
+
+        /* --- Authentication Section --- */
+        #authSection h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        #authSection input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        #authSection input::placeholder {
+            color: var(--text-muted);
+        }
+        #authSection input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        #authSection button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        #authSection button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+        #authSection p {
+            margin-top: 20px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        #authSection p:hover {
+            text-decoration: underline;
+        }
+        .error-message {
+            color: #ff4d4d;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        /* --- Home Page Styles --- */
+        #homePage {
+            padding: 20px;
+            min-height: 100vh;
+        }
+        #homePage h1 {
+            text-align: center;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .image-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .image-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+        .image-card button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: auto; /* Pushes button to the bottom */
+        }
+        .image-card button:hover {
+            background-color: #218838;
+        }
+        #logoutBtn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 25px;
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        #logoutBtn:hover {
+            background-color: #c82333;
+        }
+        
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: var(--text-muted);
+        }
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Animated RGB Background -->
+    <div class="rgb-background"></div>
+
+    <!-- Splash Screen -->
+    <div id="splashScreen">
+        <img src="https://your-gif-link.com/animation.gif" alt="Loading Animation">
+        <h1>ALL TOOL</h1>
+    </div>
+
+    <!-- Authentication Section -->
+    <div id="authSection" class="glass-container" style="display: none;">
+        <h2 id="authTitle">Sign Up</h2>
+        <form id="authForm">
+            <input type="email" id="email" placeholder="জিমেইল" required>
+            <input type="password" id="password" placeholder="পাসওয়ার্ড" required>
+            <div id="permissionCodeField">
+                <input type="text" id="permissionCode" placeholder="পারমিশন কোড" required>
+            </div>
+            <button type="submit" id="authSubmitBtn">Sign Up</button>
+        </form>
+        <p id="toggleAuth">Already have an account? Login</p>
+        <p id="authMessage" class="error-message"></p>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" style="display: none;">
+        <h1>Welcome to ALL TOOL</h1>
+        <button id="logoutBtn">Logout</button>
+        <div id="imageGrid" class="image-grid">
+            <!-- Images will be loaded here -->
+        </div>
+        <footer>
+            <p>&copy; 2024 ALL TOOL. All Rights Reserved.</p>
+            <a href="#" onclick="alert('Privacy Policy page will open here.');">Privacy Policy</a>
+        </footer>
+    </div>
+
+    <!-- Welcome Sound -->
+    <audio id="welcomeSound" src="https://your-audio-link.com/welcome.mp3"></audio>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // এখানে আপনার ফায়ারবেস কনফিগারেশন কোড বসান
+        const firebaseConfig = {
+  apiKey: "AIzaSyC2qIydH8S0mmvy1CulJCKsQAd4Hy4jz0I",
+  authDomain: "tour-38a56.firebaseapp.com",
+  databaseURL: "https://tour-38a56-default-rtdb.firebaseio.com",
+  projectId: "tour-38a56",
+  storageBucket: "tour-38a56.firebasestorage.app",
+  messagingSenderId: "1048718966066",
+  appId: "1:1048718966066:web:9302a11a21caf2a8db2b2b",
+  measurementId: "G-YM95LWPPS6"
+};
+
+
+        // ফায়ারবেস ইনিশিয়ালাইজ করুন
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        // DOM এলিমেন্টগুলো
+        const splashScreen = document.getElementById('splashScreen');
+        const authSection = document.getElementById('authSection');
+        const homePage = document.getElementById('homePage');
+        const authForm = document.getElementById('authForm');
+        const authTitle = document.getElementById('authTitle');
+        const authSubmitBtn = document.getElementById('authSubmitBtn');
+        const toggleAuth = document.getElementById('toggleAuth');
+        const authMessage = document.getElementById('authMessage');
+        const permissionCodeField = document.getElementById('permissionCodeField');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const imageGrid = document.getElementById('imageGrid');
+        const welcomeSound = document.getElementById('welcomeSound');
+
+        let isLoginMode = false;
+
+        // স্প্ল্যাশ স্ক্রিন লুকানো এবং ওয়েলকাম সাউন্ড বাজানো
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                splashScreen.style.display = 'none';
+                welcomeSound.play().catch(e => console.error("Audio playback failed:", e));
+            }, 3000); // 3 সেকেন্ড পর স্প্ল্যাশ স্ক্রিন চলে যাবে
+        });
+
+        // লগইন/সাইন আপ মোড টগল করা
+        toggleAuth.addEventListener('click', () => {
+            isLoginMode = !isLoginMode;
+            if (isLoginMode) {
+                authTitle.innerText = 'Login';
+                authSubmitBtn.innerText = 'Login';
+                permissionCodeField.style.display = 'none';
+                toggleAuth.innerText = "Don't have an account? Sign Up";
+            } else {
+                authTitle.innerText = 'Sign Up';
+                authSubmitBtn.innerText = 'Sign Up';
+                permissionCodeField.style.display = 'block';
+                toggleAuth.innerText = 'Already have an account? Login';
+            }
+            authMessage.innerText = '';
+        });
+
+        // অথেনটিকেশন ফর্ম সাবমিট
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            authMessage.innerText = '';
+
+            try {
+                if (isLoginMode) {
+                    // লগইন প্রক্রিয়া
+                    await auth.signInWithEmailAndPassword(email, password);
+                } else {
+                    // সাইন আপ প্রক্রিয়া
+                    const permissionCode = document.getElementById('permissionCode').value;
+                    
+                    // পারমিশন কোড চেক করা
+                    const codeSnapshot = await db.collection('permissionCodes').where('code', '==', permissionCode).get();
+                    if (codeSnapshot.empty) {
+                        authMessage.innerText = 'Invalid Permission Code.';
+                        return;
+                    }
+
+                    // ইউজার তৈরি করা
+                    const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                    const user = userCredential.user;
+
+                    // ফায়ারস্টোরে ইউজার ডাটা সেভ করা
+                    await db.collection('users').doc(user.uid).set({
+                        email: user.email,
+                        downloadCount: 0
+                    });
+                }
+            } catch (error) {
+                authMessage.innerText = error.message;
+            }
+        });
+
+        // লগআউট বাটন
+        logoutBtn.addEventListener('click', () => {
+            auth.signOut();
+        });
+
+        // অথেনটিকেশন স্টেট পরিবর্তনের উপর ভিত্তি করে UI আপডেট করা
+        auth.onAuthStateChanged(async (user) => {
+            if (user) {
+                // ইউজার লগড ইন আছে
+                authSection.style.display = 'none';
+                homePage.style.display = 'block';
+                fetchAndDisplayImages();
+            } else {
+                // ইউজার লগড আউট
+                authSection.style.display = 'block';
+                homePage.style.display = 'none';
+            }
+        });
+
+        // ছবিগুলো ফেচ করে ডিসপ্লে করা
+        async function fetchAndDisplayImages() {
+            imageGrid.innerHTML = ''; // আগের ছবিগুলো মুছে ফেলা
+            const imagesSnapshot = await db.collection('images').get();
+            imagesSnapshot.forEach(doc => {
+                const imageUrl = doc.data().url;
+                const card = document.createElement('div');
+                card.className = 'image-card';
+                
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.alt = 'Tool Image';
+
+                const downloadBtn = document.createElement('button');
+                downloadBtn.innerText = 'Download';
+                downloadBtn.onclick = () => downloadImage(imageUrl, auth.currentUser.uid);
+
+                card.appendChild(img);
+                card.appendChild(downloadBtn);
+                imageGrid.appendChild(card);
+            });
+        }
+
+        // ছবি ডাউনলোড করা এবং কাউন্ট আপডেট করা
+        function downloadImage(url, userId) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'alltool-image.jpg'; // আপনি চাইলে ডাইনামিক নামও দিতে পারেন
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // ডাউনলোড কাউন্ট আপডেট করা
+            const userRef = db.collection('users').doc(userId);
+            firebase.firestore.FieldValue.increment(1);
+            userRef.update({
+                downloadCount: firebase.firestore.FieldValue.increment(1)
+            });
+        }
+    </script>
+</body>
+</html>
